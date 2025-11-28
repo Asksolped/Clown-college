@@ -1,0 +1,229 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --clr-red: #d62828;
+  --clr-yellow: #fcbf49;
+  --clr-cream: #fdf2d0;
+  --clr-blue: #457b9d;
+  --clr-dark: #1d1d1d;
+
+  --poster-shadow: 0 0 50px rgba(0, 0, 0, 0.6);
+  --ff-display: "impact", "Arial Black", sans-serif;
+  --ff-body: "Arial", sans-serif;
+}
+
+body {
+  font-family: var(--ff-body);
+  background: var(--clr-dark);
+  color: var(--clr-cream);
+  text-align: center;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  border: 25px solid var(--clr-red);
+  border-image: repeating-linear-gradient(
+      35deg,
+      var(--clr-red),
+      var(--clr-red) 20px,
+      var(--clr-yellow) 20px,
+      var(--clr-yellow) 40px
+    )
+    30;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.college-hero {
+  position: relative;
+  padding: 4rem 1rem;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--clr-red),
+    var(--clr-red) 80px,
+    var(--clr-cream) 80px,
+    var(--clr-cream) 160px
+  );
+  box-shadow: var(--poster-shadow);
+}
+
+.hero-spotlight {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 120%;
+  height: 200px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.3),
+    transparent 70%
+  );
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.college-title {
+  font-family: var(--ff-display);
+  font-size: 3rem;
+  letter-spacing: 0.5rem;
+  color: var(--clr-yellow);
+  text-shadow: 3px 3px 0 var(--clr-dark);
+  margin: 0 auto 1rem;
+  max-width: 800px;
+  animation: title-pop 1.5s ease-out forwards;
+}
+@keyframes title-pop {
+  0% {
+    transform: scale(0.7) rotate(-5deg);
+    opacity: 0;
+  }
+}
+
+.hero-banner {
+  background: var(--clr-blue);
+  display: inline-block;
+  padding: 0.6rem 2rem;
+  margin-top: 1rem;
+  font-family: var(--ff-display);
+  font-size: 1.4rem;
+  position: relative;
+  letter-spacing: 0.2rem;
+  transform: skew(-5deg);
+}
+
+.hero-banner::before,
+.hero-banner::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 2rem;
+  height: 100%;
+  background: var(--clr-blue);
+}
+
+.hero-banner::before {
+  left: -25px;
+  transform: skew(10deg);
+}
+
+.hero-banner::after {
+  right: -25px;
+  transform: skew(-10deg);
+}
+
+.info-section {
+  padding: 2rem 1rem 4rem;
+}
+
+.section-header {
+  font-family: var(--ff-display);
+  font-size: 2.2rem;
+  display: inline-block;
+  padding: 0.5rem 2rem;
+  margin: 3rem 0 1.5rem;
+  background: var(--clr-red);
+  color: var(--clr-yellow);
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+  text-shadow: 2px 2px 0 var(--clr-dark);
+  animation: wiggle 2s infinite alternate ease-in-out;
+}
+@keyframes wiggle {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2deg);
+  }
+}
+
+.info-grid {
+  display: grid;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+  gap: 3rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.info-card {
+  background: var(--clr-cream);
+  color: var(--clr-dark);
+  border: 6px double var(--clr-red);
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  font-family: var(--ff-display);
+  box-shadow: 6px 5px 0 var(--clr-blue);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font-size: 1.2rem;
+  letter-spacing: 0.5px;
+}
+
+.info-card:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 10px 10px 0 var(--clr-blue);
+}
+
+.marquee:before {
+  content: "";
+  position: absolute;
+  border: 8px dotted var(--clr-yellow);
+  border-radius: 14px;
+  animation: blink 1.2s infinite steps(2);
+  height: 90%;
+  width: 90%;
+}
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+.balloon {
+  animation: floaty 3s ease-in-out infinite;
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.golden {
+  background: linear-gradient(var(--clr-cream), #ffd700);
+}
+
+.chaos {
+  animation: spin 0.7s ease-in-out alternate infinite;
+}
+@keyframes spin {
+  from {
+    transform: rotate(0deg) scale(1.05);
+  }
+  to {
+    transform: rotate(360deg) scale(1.5);
+  }
+}
+
+.info-card:nth-child(even) {
+  color: red;
+}
